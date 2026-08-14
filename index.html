@@ -1,0 +1,1133 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>درسنامه تعاملی الگوریتم‌ها | دانش فنی پایه دهم</title>
+    <link href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.0.0/Vazirmatn-font-face.css" rel="stylesheet" type="text/css" />
+    <style>
+        /* CSS Variables for requested color palette */
+        :root {
+            --primary: #4A90E2;      /* آبی */
+            --primary-dark: #357ABD;
+            --secondary: #00B4D8;    /* فیروزه‌ای */
+            --accent: #9D4EDD;       /* بنفش ملایم */
+            --warning: #F4A261;      /* نارنجی */
+            --bg-light: #F8FAFC;     /* پس‌زمینه کلی روشن و مدرن */
+            --white: #FFFFFF;
+            --text-main: #1E293B;    /* خاکستری تیره برای متن اصلی */
+            --text-light: #64748B;
+            --success: #10B981;      /* سبز ملایم */
+            --error: #EF4444;        /* قرمز خطا */
+            --shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.05);
+            --shadow-hover: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+            --border-radius: 20px;
+            --transition: all 0.3s ease;
+        }
+
+        /* Base & Reset */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Vazirmatn', Tahoma, 'Segoe UI', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-light);
+            color: var(--text-main);
+            line-height: 1.8;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, h4 {
+            color: var(--text-main);
+            margin-bottom: 1rem;
+            line-height: 1.4;
+        }
+
+        p {
+            margin-bottom: 1rem;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 20px;
+            padding-bottom: 120px; /* Space for bottom nav */
+        }
+
+        header {
+            position: sticky;
+            top: 0;
+            background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(12px);
+            z-index: 100;
+            padding: 15px 20px;
+            box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05);
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .header-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .header-title {
+            font-size: 1.1rem;
+            font-weight: 800;
+            background: linear-gradient(to left, var(--primary), var(--accent));
+            -webkit-background-clip: text;
+            color: transparent;
+        }
+
+        .reset-btn {
+            background: rgba(239, 68, 68, 0.1);
+            border: 1px solid var(--error);
+            color: var(--error);
+            padding: 6px 12px;
+            border-radius: 8px;
+            font-size: 0.85rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .reset-btn:hover {
+            background: var(--error);
+            color: white;
+        }
+
+        .progress-container {
+            width: 100%;
+            background-color: #E2E8F0;
+            border-radius: 10px;
+            height: 10px;
+            overflow: hidden;
+        }
+
+        .progress-bar {
+            height: 100%;
+            background: linear-gradient(90deg, var(--secondary), var(--primary));
+            width: 0%;
+            transition: width 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+            border-radius: 10px;
+        }
+
+        .section {
+            display: none;
+            animation: fadeIn 0.6s ease forwards;
+            padding: 30px 0;
+        }
+
+        .section.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(15px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .card {
+            background: var(--white);
+            border-radius: var(--border-radius);
+            padding: 30px;
+            box-shadow: var(--shadow);
+            margin-bottom: 25px;
+            border: 1px solid rgba(0,0,0,0.03);
+            transition: var(--transition);
+        }
+
+        .card:hover {
+            box-shadow: var(--shadow-hover);
+        }
+
+        .card-colorful {
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            color: white;
+            text-align: center;
+        }
+        
+        .card-colorful h1, .card-colorful h2, .card-colorful h3, .card-colorful p {
+            color: white;
+        }
+
+        .grid-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .grid-3 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 20px;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 14px 28px;
+            font-size: 1rem;
+            font-weight: 700;
+            border-radius: 12px;
+            border: none;
+            cursor: pointer;
+            transition: var(--transition);
+            text-align: center;
+            gap: 10px;
+        }
+
+        .btn-primary { background-color: var(--primary); color: white; }
+        .btn-primary:hover { background-color: var(--primary-dark); transform: translateY(-2px); }
+        .btn-secondary { background-color: var(--warning); color: white; }
+        .btn-secondary:hover { opacity: 0.9; transform: translateY(-2px); }
+        
+        .btn-outline {
+            background-color: transparent;
+            border: 2px solid var(--primary);
+            color: var(--primary);
+        }
+        .btn-outline:hover {
+            background-color: var(--primary);
+            color: white;
+        }
+
+        /* Bottom Navigation */
+        .bottom-nav {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: rgba(255,255,255,0.95);
+            backdrop-filter: blur(10px);
+            padding: 15px 20px;
+            display: flex;
+            justify-content: space-between;
+            box-shadow: 0 -4px 6px -1px rgba(0,0,0,0.05);
+            z-index: 100;
+        }
+
+        /* Custom Flow sequence blocks (For RTL safe sequences) */
+        .flow-sequence {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin: 20px 0;
+        }
+        
+        .flow-card {
+            background: var(--bg-light);
+            padding: 12px 20px;
+            border-radius: 12px;
+            border: 2px solid var(--primary);
+            font-weight: bold;
+            color: var(--primary-dark);
+            text-align: center;
+        }
+        
+        .flow-arrow {
+            font-size: 1.5rem;
+            color: var(--text-light);
+            font-weight: bold;
+        }
+
+        /* Sorting Game */
+        .sort-list {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin: 25px 0;
+        }
+
+        .sort-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: var(--bg-light);
+            padding: 15px 20px;
+            border-radius: 12px;
+            border: 2px solid transparent;
+            font-weight: 500;
+        }
+
+        .sort-controls {
+            display: flex;
+            gap: 8px;
+        }
+
+        .sort-controls button {
+            background: var(--white);
+            border: 1px solid #CBD5E1;
+            border-radius: 8px;
+            width: 35px;
+            height: 35px;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1rem;
+            transition: var(--transition);
+        }
+
+        .sort-controls button:hover:not(:disabled) {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+        }
+        
+        .sort-controls button:disabled {
+            opacity: 0.4;
+            cursor: not-allowed;
+        }
+
+        .tabs {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 25px;
+            border-bottom: 2px solid var(--bg-light);
+            padding-bottom: 15px;
+        }
+
+        .tab-btn {
+            background: none;
+            border: none;
+            padding: 12px 24px;
+            font-size: 1rem;
+            cursor: pointer;
+            border-radius: 12px;
+            font-weight: 700;
+            color: var(--text-light);
+            transition: var(--transition);
+        }
+
+        .tab-btn.active { background: var(--primary); color: white; }
+
+        .tab-content {
+            display: none;
+            padding: 25px;
+            background: var(--bg-light);
+            border-radius: var(--border-radius);
+        }
+
+        .tab-content.active {
+            display: block;
+            animation: fadeIn 0.4s;
+        }
+
+        /* Quiz */
+        .quiz-option {
+            display: block;
+            width: 100%;
+            text-align: right;
+            padding: 16px 20px;
+            margin-bottom: 12px;
+            background: var(--bg-light);
+            border: 2px solid transparent;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: var(--transition);
+            font-size: 1rem;
+            font-weight: 500;
+        }
+
+        .quiz-option:hover:not(:disabled) {
+            background: white;
+            border-color: var(--primary);
+        }
+
+        .quiz-option.selected { background: rgba(74, 144, 226, 0.1); border-color: var(--primary); }
+        .quiz-option.correct { background: rgba(16, 185, 129, 0.1); border-color: var(--success); color: #065F46; }
+        .quiz-option.wrong { background: rgba(239, 68, 68, 0.1); border-color: var(--error); color: #991B1B; }
+
+        .feedback-box {
+            padding: 16px;
+            border-radius: 12px;
+            margin-top: 20px;
+            display: none;
+            font-weight: bold;
+            line-height: 1.6;
+        }
+
+        .feedback-success { background: rgba(16, 185, 129, 0.1); color: #065F46; border: 1px solid var(--success); }
+        .feedback-error { background: rgba(239, 68, 68, 0.1); color: #991B1B; border: 1px solid var(--error); }
+
+        .svg-container {
+            width: 100%;
+            display: flex;
+            justify-content: center;
+            margin: 25px 0;
+            overflow-x: auto; /* For small screens */
+        }
+        
+        .svg-container svg {
+            max-width: 100%;
+            height: auto;
+        }
+
+        .icon-box {
+            font-size: 3.5rem;
+            text-align: center;
+            margin-bottom: 15px;
+        }
+
+        .highlight-word {
+            color: var(--warning);
+            font-weight: 900;
+            background: rgba(244, 162, 97, 0.15);
+            padding: 2px 8px;
+            border-radius: 6px;
+        }
+
+        @media (max-width: 768px) {
+            .grid-2 { grid-template-columns: 1fr; }
+            .bottom-nav { padding: 12px; }
+            .btn { padding: 12px 20px; font-size: 0.9rem; }
+            .tabs { flex-wrap: wrap; }
+            .tab-btn { flex: 1; text-align: center; padding: 10px; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="header-top">
+            <div class="header-title">درسنامه تعاملی الگوریتم‌ها 🧩</div>
+            <button class="reset-btn" onclick="resetProgress()">شروع دوباره</button>
+        </div>
+        <div class="progress-container">
+            <div class="progress-bar" id="progressBar"></div>
+        </div>
+    </header>
+
+    <main class="container">
+        
+        <!-- بخش 1: شروع -->
+        <section class="section active" id="step-0">
+            <div class="card card-colorful" style="padding: 60px 20px;">
+                <h1 style="font-size: 2.5rem; margin-bottom: 10px;">درسنامه تعاملی الگوریتم‌ها</h1>
+                <h3 style="opacity: 0.9; margin-bottom: 40px; font-weight: normal;">ویژه دانش فنی پایه دهم</h3>
+                
+                <div class="svg-container">
+                    <svg width="200" height="260" viewBox="0 0 200 260" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <defs>
+                            <marker id="arrow-down" markerWidth="10" markerHeight="10" refX="5" refY="5" orient="auto-start-reverse">
+                                <path d="M 0 0 L 10 5 L 0 10 z" fill="white" />
+                            </marker>
+                        </defs>
+                        <!-- Start Node -->
+                        <rect x="50" y="10" width="100" height="40" rx="20" fill="white" fill-opacity="0.25" stroke="white" stroke-width="2"/>
+                        <text x="100" y="36" fill="white" font-size="16" font-weight="bold" font-family="Vazirmatn" text-anchor="middle">شروع</text>
+                        <!-- Arrow Down -->
+                        <line x1="100" y1="50" x2="100" y2="90" stroke="white" stroke-width="3" marker-end="url(#arrow-down)"/>
+                        
+                        <!-- Process Node -->
+                        <rect x="30" y="100" width="140" height="40" rx="8" fill="white" fill-opacity="0.25" stroke="white" stroke-width="2"/>
+                        <text x="100" y="126" fill="white" font-size="15" font-weight="bold" font-family="Vazirmatn" text-anchor="middle">پردازش / تصمیم</text>
+                        <!-- Arrow Down -->
+                        <line x1="100" y1="140" x2="100" y2="180" stroke="white" stroke-width="3" marker-end="url(#arrow-down)"/>
+                        
+                        <!-- End Node -->
+                        <rect x="50" y="190" width="100" height="40" rx="20" fill="white" stroke="white" stroke-width="2"/>
+                        <text x="100" y="216" fill="var(--primary)" font-weight="bold" font-size="16" font-family="Vazirmatn" text-anchor="middle">پایان</text>
+                    </svg>
+                </div>
+                
+                <p style="font-size: 1.2rem; max-width: 650px; margin: 0 auto 40px; line-height: 2;">
+                    در این درسنامه یاد می‌گیری الگوریتم چیست، چه ویژگی‌هایی دارد و چگونه می‌توان ساختار منطقی کارها را با فلوچارت و شبه‌کد طراحی کرد.
+                </p>
+                <button class="btn btn-secondary" style="font-size: 1.2rem; padding: 16px 45px; box-shadow: 0 10px 20px rgba(0,0,0,0.15);" onclick="nextStep()">شروع یادگیری 🚀</button>
+            </div>
+        </section>
+
+        <!-- بخش 2: الگوریتم یعنی چه؟ -->
+        <section class="section" id="step-1">
+            <h2>الگوریتم یعنی چه؟ 🤔</h2>
+            <div class="card" style="border-right: 5px solid var(--primary);">
+                <p style="font-size: 1.25rem; font-weight: bold; color: var(--primary-dark); line-height: 2.2;">
+                    «الگوریتم مجموعه‌ای از گام‌های <span class="highlight-word">دقیق</span> و <span class="highlight-word">مرتب</span> برای حل یک مسئله یا انجام یک کار است.»
+                </p>
+                <p style="margin-top: 15px; color: var(--text-light);">
+                    دو ویژگی <strong>«دقیق بودن»</strong> و <strong>«مرتب بودن»</strong> بسیار مهم هستند. اگر مراحل جابه‌جا شوند یا مبهم باشند، به نتیجه درست نمی‌رسیم!
+                </p>
+            </div>
+
+            <div class="card">
+                <h3>یک مثال ساده: تهیه چای ☕</h3>
+                <p>مراحل زیر به‌هم‌ریخته‌اند. با استفاده از دکمه‌های بالا و پایین، آن‌ها را دقیقاً به ترتیبی منطقی (از کار اول تا آخر) مرتب کن و سپس دکمه بررسی را بزن.</p>
+                
+                <div class="sort-list" id="tea-sort-list">
+                    <!-- JS will populate this -->
+                </div>
+                
+                <button class="btn btn-primary" onclick="checkTeaSort()">بررسی ترتیب</button>
+                <div id="tea-feedback" class="feedback-box"></div>
+            </div>
+        </section>
+
+        <!-- بخش 3: الگوریتم در زندگی روزمره -->
+        <section class="section" id="step-2">
+            <h2>الگوریتم فقط برای کامپیوتر نیست! 🌍</h2>
+            <p>ما هر روز بدون اینکه متوجه شویم در حال اجرای الگوریتم‌ها هستیم. به این مثال‌ها دقت کن:</p>
+            
+            <div class="grid-3">
+                <div class="card" style="text-align: center;">
+                    <div class="icon-box">🍳</div>
+                    <h4 style="color: var(--warning)">پختن نیمرو</h4>
+                    <p style="font-size: 0.95rem;">گذاشتن ماهیتابه روی گاز، ریختن روغن، شکستن تخم‌مرغ، صبر کردن، برداشتن از روی حرارت.</p>
+                </div>
+                <div class="card" style="text-align: center;">
+                    <div class="icon-box">💳</div>
+                    <h4 style="color: var(--primary)">عابربانک</h4>
+                    <p style="font-size: 0.95rem;">وارد کردن کارت، زدن رمز، انتخاب مبلغ، دریافت پول و در نهایت برداشتن کارت.</p>
+                </div>
+                <div class="card" style="text-align: center;">
+                    <div class="icon-box">🚦</div>
+                    <h4 style="color: var(--success)">چراغ راهنمایی</h4>
+                    <p style="font-size: 0.95rem;">رسیدن به تقاطع، بررسی رنگ چراغ، توقف کامل (اگر قرمز بود) یا حرکت (اگر سبز بود).</p>
+                </div>
+            </div>
+
+            <div class="card" style="background: rgba(244, 162, 97, 0.1); border: 2px dashed var(--warning); display: flex; align-items: center; gap: 15px;">
+                <div style="font-size: 2rem;">💡</div>
+                <p style="margin: 0; font-weight: bold; color: #9A3412;">
+                    نکته مهم: هر جا کاری مرحله‌به‌مرحله و با هدفی مشخص انجام شود، می‌توانیم درباره یک الگوریتم صحبت کنیم.
+                </p>
+            </div>
+        </section>
+
+        <!-- بخش 4: ویژگی‌های الگوریتم -->
+        <section class="section" id="step-3">
+            <h2>ویژگی‌های یک الگوریتم خوب 🎯</h2>
+            <p>هر دستورالعملی یک الگوریتم مناسب نیست. یک الگوریتم باید دقیقاً این ۵ ویژگی را داشته باشد:</p>
+
+            <div class="grid-2">
+                <div class="card" style="border-right: 4px solid var(--primary);">
+                    <h4>۱. شروع و پایان مشخص 🏁</h4>
+                    <p>باید دقیقاً معلوم باشد از کجا شروع می‌شود و کجا به اتمام می‌رسد.</p>
+                </div>
+                <div class="card" style="border-right: 4px solid var(--secondary);">
+                    <h4>۲. گام‌های مرتب و دقیق 📏</h4>
+                    <p>دستورات نباید مبهم باشند. باید کاملاً شفاف و به ترتیب مشخص نوشته شوند.</p>
+                </div>
+                <div class="card" style="border-right: 4px solid var(--accent);">
+                    <h4>۳. داشتن هدف مشخص 🎯</h4>
+                    <p>الگوریتم باید برای حل یک مسئله خاص یا رسیدن به یک نتیجه معلوم طراحی شده باشد.</p>
+                </div>
+                <div class="card" style="border-right: 4px solid var(--warning);">
+                    <h4>۴. قابل اجرا بودن ⚙️</h4>
+                    <p>مجری (انسان یا رایانه) باید توانایی درک و انجام تک‌تک آن مراحل را داشته باشد.</p>
+                </div>
+            </div>
+            <div class="card" style="border-right: 4px solid var(--error);">
+                <h4>۵. محدود و پایان‌پذیر بودن تعداد مراحل ⏳</h4>
+                <p>الگوریتم نباید در یک چرخه بی‌نهایت گیر بیفتد؛ بالاخره باید در زمان مشخصی تمام شود.</p>
+            </div>
+
+            <!-- Interaction -->
+            <div class="card">
+                <h3>چالش تشخیص 🧐</h3>
+                <p>کدام گزینه الگوریتم دقیق‌تر و مناسب‌تری برای «ورود به حساب کاربری رایانه» است؟</p>
+                <button class="quiz-option" onclick="checkFeature(false, this)">الف) رایانه را روشن کن و وارد حسابت شو.</button>
+                <button class="quiz-option" onclick="checkFeature(true, this)">ب) دکمه روشن کردن رایانه را فشار بده، صبر کن صفحه ورود نمایش داده شود، نام کاربری و رمز عبور را وارد کن و دکمه ورود را بزن.</button>
+                <div id="feature-feedback" class="feedback-box"></div>
+            </div>
+        </section>
+
+        <!-- بخش 5: نمایش الگوریتم -->
+        <section class="section" id="step-4">
+            <h2>روش‌های نمایش الگوریتم 📊</h2>
+            <p>برای اینکه الگوریتم‌ها را به دیگران (یا رایانه) بفهمانیم، آن‌ها را به شکل‌های مختلفی نمایش می‌دهیم. مثال زیر را ببینید: <strong>الگوریتم تشخیص زوج یا فرد بودن یک عدد</strong></p>
+
+            <div class="card">
+                <div class="tabs">
+                    <button class="tab-btn active" onclick="openTab('tab-text', this)">۱. متن ساده</button>
+                    <button class="tab-btn" onclick="openTab('tab-pseudo', this)">۲. شبه‌کد</button>
+                    <button class="tab-btn" onclick="openTab('tab-flow', this)">۳. فلوچارت</button>
+                </div>
+
+                <div id="tab-text" class="tab-content active">
+                    <h4>توضیح متنی (زبان طبیعی)</h4>
+                    <p>این روش استفاده از زبان مادری ما (فارسی) است که گام‌ها را شماره‌گذاری می‌کنیم.</p>
+                    <div style="background: white; padding: 20px; border-radius: 12px; border: 1px solid #E2E8F0; line-height: 2;">
+                        مرحله ۱: شروع.<br>
+                        مرحله ۲: یک عدد دریافت کن (N).<br>
+                        مرحله ۳: باقیمانده تقسیم عدد N بر ۲ را حساب کن.<br>
+                        مرحله ۴: اگر باقیمانده برابر صفر بود، نمایش بده «زوج».<br>
+                        مرحله ۵: در غیر این صورت، نمایش بده «فرد».<br>
+                        مرحله ۶: پایان.
+                    </div>
+                </div>
+
+                <div id="tab-pseudo" class="tab-content">
+                    <h4>شبه‌کد (Pseudocode)</h4>
+                    <p>شبیه به زبان برنامه‌نویسی است، اما برای خواندن انسان نوشته می‌شود و قواعد سختگیرانه کدنویسی را ندارد.</p>
+                    <pre style="background: #1E293B; color: #F8FAFC; padding: 20px; border-radius: 12px; direction: ltr; text-align: left; font-family: 'Consolas', monospace; font-size: 1.1rem; line-height: 1.8;">
+Start
+  Input N
+  If (N mod 2 == 0) then
+    Print "زوج"
+  Else
+    Print "فرد"
+  End If
+End</pre>
+                </div>
+
+                <div id="tab-flow" class="tab-content">
+                    <h4>فلوچارت (نمودار روند)</h4>
+                    <p>نمایش تصویری مراحل با استفاده از اشکال هندسی استاندارد. (بیضی برای شروع/پایان، متوازی‌الاضلاع برای ورودی/خروجی، لوزی برای شرط).</p>
+                    <div class="svg-container" style="background: white; border-radius: 12px; padding: 20px; border: 1px solid #E2E8F0;">
+                        <svg width="300" height="420" viewBox="0 0 300 420" xmlns="http://www.w3.org/2000/svg" style="font-family: 'Vazirmatn', sans-serif;">
+                            <defs>
+                                <marker id="flow-arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+                                    <path d="M0,0 L8,4 L0,8 z" fill="#1E293B" />
+                                </marker>
+                            </defs>
+                            
+                            <!-- Start -->
+                            <rect x="100" y="10" width="100" height="40" rx="20" fill="#4A90E2"/>
+                            <text x="150" y="35" fill="white" text-anchor="middle" font-weight="bold">شروع</text>
+                            <line x1="150" y1="50" x2="150" y2="75" stroke="#1E293B" stroke-width="2" marker-end="url(#flow-arrow)"/>
+                            
+                            <!-- Input -->
+                            <polygon points="95,75 235,75 205,125 65,125" fill="#F9C74F"/>
+                            <text x="150" y="105" fill="#1E293B" text-anchor="middle" font-weight="bold">دریافت عدد N</text>
+                            <line x1="150" y1="125" x2="150" y2="150" stroke="#1E293B" stroke-width="2" marker-end="url(#flow-arrow)"/>
+
+                            <!-- Decision -->
+                            <polygon points="150,150 240,195 150,240 60,195" fill="#F4A261"/>
+                            <text x="150" y="200" fill="#1E293B" text-anchor="middle" font-size="13" font-weight="bold">آیا N mod 2 == 0 ؟</text>
+                            
+                            <!-- Branch Yes (Right in visual space, Left physically on screen to map Yes/No cleanly) -->
+                            <!-- Since it's RTL context visually, Yes goes to the right side (x=250) -->
+                            <line x1="240" y1="195" x2="253" y2="195" stroke="#1E293B" stroke-width="2"/>
+                            <line x1="253" y1="195" x2="253" y2="248" stroke="#1E293B" stroke-width="2" marker-end="url(#flow-arrow)"/>
+                            <text x="250" y="185" fill="#065F46" font-size="14" font-weight="bold">بله</text>
+                            
+                            <!-- Print Even -->
+                            <polygon points="208,248 298,248 288,294 198,294" fill="#10B981"/>
+                            <text x="248" y="276" fill="white" text-anchor="middle" font-weight="bold">چاپ «زوج»</text>
+
+                            <!-- Branch No (Left side) -->
+                            <line x1="60" y1="195" x2="57" y2="195" stroke="#1E293B" stroke-width="2"/>
+                            <line x1="57" y1="195" x2="57" y2="248" stroke="#1E293B" stroke-width="2" marker-end="url(#flow-arrow)"/>
+                            <text x="50" y="185" fill="#991B1B" font-size="14" font-weight="bold">خیر</text>
+                            
+                            <!-- Print Odd -->
+                            <polygon points="12,248 102,248 92,294 2,294" fill="#EF4444"/>
+                            <text x="52" y="276" fill="white" text-anchor="middle" font-weight="bold">چاپ «فرد»</text>
+
+                            <!-- Join Paths -->
+                            <line x1="243" y1="294" x2="243" y2="330" stroke="#1E293B" stroke-width="2"/>
+                            <line x1="243" y1="330" x2="150" y2="330" stroke="#1E293B" stroke-width="2"/>
+                            
+                            <line x1="47" y1="294" x2="47" y2="330" stroke="#1E293B" stroke-width="2"/>
+                            <line x1="47" y1="330" x2="150" y2="330" stroke="#1E293B" stroke-width="2"/>
+                            
+                            <!-- Final line to End -->
+                            <line x1="150" y1="330" x2="150" y2="360" stroke="#1E293B" stroke-width="2" marker-end="url(#flow-arrow)"/>
+
+                            <!-- End -->
+                            <rect x="100" y="360" width="100" height="40" rx="20" fill="#9D4EDD"/>
+                            <text x="150" y="385" fill="white" text-anchor="middle" font-weight="bold">پایان</text>
+                        </svg>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- بخش 6: ساختارهای اصلی -->
+        <section class="section" id="step-5">
+            <h2>ساختارهای اصلی الگوریتم 🏗️</h2>
+            <p>هر چقدر هم که یک برنامه یا الگوریتم بزرگ باشد، در نهایت فقط از ترکیب این ۳ ساختار ساخته می‌شود:</p>
+
+            <div class="card">
+                <h3 style="color: var(--primary)">۱. توالی (Sequence)</h3>
+                <p>در این ساختار، مراحل دقیقاً یکی‌یکی و پشت‌سرهم اجرا می‌شوند. نه شرطی وجود دارد و نه تکراری.</p>
+                <div class="flow-sequence">
+                    <div class="flow-card">درِ اتاق را باز کن</div>
+                    <div class="flow-arrow">←</div>
+                    <div class="flow-card">وارد شو</div>
+                    <div class="flow-arrow">←</div>
+                    <div class="flow-card">لامپ را روشن کن</div>
+                </div>
+                <p style="font-size: 0.85rem; color: var(--text-light); text-align: center;">(به فلش‌ها دقت کنید: جریان کار از سمت راست به چپ، متناسب با خواندن فارسی است)</p>
+            </div>
+
+            <div class="card">
+                <h3 style="color: var(--warning)">۲. تصمیم / انتخاب (Selection)</h3>
+                <p>بر اساس یک شرط، مسیر الگوریتم عوض می‌شود. (اگر... در غیر این‌صورت...).</p>
+                <div style="background: var(--bg-light); padding: 15px; border-radius: 12px; border: 1px solid #E2E8F0; text-align: center;">
+                    <strong>مثال:</strong> اگر رمز عبور درست بود، وارد حساب شو؛ در غیر این صورت پیام خطا نمایش بده.
+                </div>
+            </div>
+
+            <div class="card">
+                <h3 style="color: var(--accent)">۳. تکرار (Iteration / Loop)</h3>
+                <p>بعضی مراحل تا زمانی که شرطی برقرار باشد، مدام تکرار می‌شوند تا به نتیجه برسیم.</p>
+                <div style="background: var(--bg-light); padding: 15px; border-radius: 12px; border: 1px solid #E2E8F0; text-align: center;">
+                    <strong>مثال:</strong> تا زمانی که لیوان پر نشده است، آب بریز.
+                </div>
+            </div>
+
+            <div class="card" style="background: rgba(0, 180, 216, 0.1); border: 2px solid var(--secondary);">
+                <h3>چالش ساختارها 🧩</h3>
+                <p>«پنج بار زدن دکمه Space برای پریدن در بازی» جزء کدام ساختار محسوب می‌شود؟</p>
+                <button class="quiz-option" onclick="checkStructure('توالی', this)">توالی</button>
+                <button class="quiz-option" onclick="checkStructure('تصمیم', this)">تصمیم</button>
+                <button class="quiz-option" onclick="checkStructure('تکرار', this)">تکرار</button>
+                <div id="structure-feedback" class="feedback-box"></div>
+            </div>
+        </section>
+
+        <!-- بخش 7: آزمون نهایی -->
+        <section class="section" id="step-6">
+            <h2>آزمون نهایی 📝</h2>
+            <p>بیا ببینیم چقدر از مفاهیم را خوب یاد گرفته‌ای! به تمام سؤالات پاسخ بده.</p>
+            
+            <div id="quiz-container">
+                <!-- Quiz dynamically injected here via JS -->
+            </div>
+
+            <div id="quiz-results" class="card" style="display: none; text-align: center;">
+                <h2>نتیجه آزمون شما</h2>
+                <div style="font-size: 3.5rem; font-weight: 900; color: var(--primary); margin: 20px 0;" id="final-score"></div>
+                <p id="final-message" style="font-size: 1.2rem; font-weight: bold; margin: 20px 0;"></p>
+                <button class="btn btn-primary" onclick="nextStep()">مشاهده جمع‌بندی درس</button>
+            </div>
+        </section>
+
+        <!-- بخش 8: جمع‌بندی -->
+        <section class="section" id="step-7">
+            <h2>جمع‌بندی نهایی 🎁</h2>
+            <div class="card card-colorful" style="padding-top: 40px; padding-bottom: 40px;">
+                <h3 style="margin-bottom: 30px; font-size: 1.8rem;">نقشه راه الگوریتم‌ها</h3>
+                
+                <div style="display: flex; flex-direction: column; align-items: center; gap: 15px;">
+                    <div style="background: rgba(255,255,255,0.2); padding: 15px 30px; border-radius: 12px; font-weight: bold; font-size: 1.2rem; min-width: 250px;">
+                        الگوریتم
+                    </div>
+                    
+                    <svg width="40" height="30" viewBox="0 0 40 30">
+                        <line x1="20" y1="0" x2="20" y2="25" stroke="white" stroke-width="3" marker-end="url(#arrow-down)"/>
+                    </svg>
+
+                    <div style="background: rgba(255,255,255,0.2); padding: 15px 30px; border-radius: 12px; font-weight: bold; font-size: 1.2rem; min-width: 250px;">
+                        ویژگی‌های الگوریتم
+                    </div>
+                    
+                    <svg width="40" height="30" viewBox="0 0 40 30">
+                        <line x1="20" y1="0" x2="20" y2="25" stroke="white" stroke-width="3" marker-end="url(#arrow-down)"/>
+                    </svg>
+
+                    <div style="background: rgba(255,255,255,0.2); padding: 15px 30px; border-radius: 12px; font-weight: bold; font-size: 1.2rem; min-width: 250px;">
+                        روش‌های نمایش
+                    </div>
+                    
+                    <svg width="40" height="30" viewBox="0 0 40 30">
+                        <line x1="20" y1="0" x2="20" y2="25" stroke="white" stroke-width="3" marker-end="url(#arrow-down)"/>
+                    </svg>
+
+                    <div style="background: rgba(255,255,255,0.2); padding: 15px 30px; border-radius: 12px; font-weight: bold; font-size: 1.2rem; min-width: 250px;">
+                        توالی، تصمیم و تکرار
+                    </div>
+                </div>
+            </div>
+            
+            <div style="text-align: center; margin-top: 40px;">
+                <p style="font-size: 1.1rem; font-weight: bold;">خسته نباشی! شما با موفقیت این درسنامه را به پایان رساندید.</p>
+                <button class="btn btn-outline" style="margin-top: 15px;" onclick="resetProgress()">بازگشت به ابتدا و مرور دوباره</button>
+            </div>
+        </section>
+
+    </main>
+
+    <div class="bottom-nav" id="bottomNav">
+        <button class="btn btn-outline" id="prevBtn" onclick="prevStep()">مرحله قبل</button>
+        <button class="btn btn-primary" id="nextBtn" onclick="nextStep()">مرحله بعد</button>
+    </div>
+
+    <script>
+        // --- State Management ---
+        const totalSteps = 8;
+        let currentStep = 0;
+        let quizAnswers = {};
+        let quizCompleted = false;
+
+        // Key for local storage specifically for this module
+        const LS_KEY_STEP = 'algo_lesson_currentStep_v2';
+        const LS_KEY_QUIZ = 'algo_lesson_quizCompleted_v2';
+
+        if(localStorage.getItem(LS_KEY_STEP)) {
+            currentStep = parseInt(localStorage.getItem(LS_KEY_STEP));
+            if(currentStep >= totalSteps) currentStep = 0;
+        }
+        if(localStorage.getItem(LS_KEY_QUIZ) === 'true') {
+            quizCompleted = true;
+        }
+
+        // --- Navigation Logic ---
+        function updateUI() {
+            // Hide all sections
+            document.querySelectorAll('.section').forEach(sec => sec.classList.remove('active'));
+            // Show current section
+            document.getElementById(`step-${currentStep}`).classList.add('active');
+
+            // Update Progress Bar
+            const progress = (currentStep / (totalSteps - 1)) * 100;
+            document.getElementById('progressBar').style.width = `${progress}%`;
+
+            // Update Buttons based on Step
+            const prevBtn = document.getElementById('prevBtn');
+            const nextBtn = document.getElementById('nextBtn');
+            const bottomNav = document.getElementById('bottomNav');
+
+            // Page 0 (Start)
+            if (currentStep === 0) {
+                bottomNav.style.display = 'none'; // Use the big button inside the page
+            } else {
+                bottomNav.style.display = 'flex';
+                prevBtn.style.visibility = 'visible';
+                
+                // Page 7 (End)
+                if (currentStep === totalSteps - 1) {
+                    nextBtn.style.display = 'none';
+                } 
+                // Page 6 (Quiz)
+                else if (currentStep === 6 && !quizCompleted) {
+                    nextBtn.style.display = 'none'; // Force completing quiz
+                } 
+                // Normal pages (1 to 5, or 6 if quiz done)
+                else {
+                    nextBtn.style.display = 'inline-flex';
+                    nextBtn.innerHTML = 'مرحله بعد';
+                }
+            }
+
+            // Save state safely
+            localStorage.setItem(LS_KEY_STEP, currentStep);
+            
+            // Scroll to top smoothly
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function nextStep() {
+            if (currentStep < totalSteps - 1) {
+                currentStep++;
+                updateUI();
+            }
+        }
+
+        function prevStep() {
+            if (currentStep > 0) {
+                currentStep--;
+                updateUI();
+            }
+        }
+
+        function resetProgress() {
+            // Only remove keys for this specific app, DO NOT clear user's other data
+            localStorage.removeItem(LS_KEY_STEP);
+            localStorage.removeItem(LS_KEY_QUIZ);
+            
+            currentStep = 0;
+            quizAnswers = {};
+            quizCompleted = false;
+            
+            initTeaSort();
+            renderQuiz();
+            
+            document.getElementById('quiz-results').style.display = 'none';
+            document.getElementById('quiz-container').style.display = 'block';
+            
+            // Reset feedbacks
+            document.querySelectorAll('.feedback-box').forEach(box => {
+                box.style.display = 'none';
+                box.className = 'feedback-box';
+            });
+            document.querySelectorAll('.quiz-option').forEach(opt => {
+                opt.className = 'quiz-option';
+                opt.disabled = false;
+            });
+
+            updateUI();
+        }
+
+        // --- Interaction: Tea Sorting (Fisher-Yates) ---
+        // Definition with IDs mapping to correct logical order: 1, 2, 3, 4, 5
+        const initialTeaSteps = [
+            { id: 1, text: "آب را داخل کتری بریز." },
+            { id: 2, text: "کتری را روشن کن و صبر کن آب بجوشد." },
+            { id: 3, text: "چای خشک را داخل قوری بریز." },
+            { id: 4, text: "آب جوش را داخل قوری بریز." },
+            { id: 5, text: "چند دقیقه صبر کن تا چای دم بکشد." }
+        ];
+        let teaSteps = [];
+
+        // Proper Fisher-Yates shuffle algorithm
+        function shuffleArray(array) {
+            let currentIndex = array.length, randomIndex;
+            while (currentIndex !== 0) {
+                randomIndex = Math.floor(Math.random() * currentIndex);
+                currentIndex--;
+                [array[currentIndex], array[randomIndex]] = [array[randomIndex], array[currentIndex]];
+            }
+            return array;
+        }
+
+        function initTeaSort() {
+            // Ensure the initial shuffle is NOT the correct answer
+            let isSorted = true;
+            while(isSorted) {
+                teaSteps = shuffleArray([...initialTeaSteps]);
+                const currentOrder = teaSteps.map(s => s.id).join(',');
+                if (currentOrder !== "1,2,3,4,5") {
+                    isSorted = false;
+                }
+            }
+            renderTeaSort();
+            document.getElementById('tea-feedback').style.display = 'none';
+        }
+
+        function renderTeaSort() {
+            const container = document.getElementById('tea-sort-list');
+            container.innerHTML = '';
+            teaSteps.forEach((step, index) => {
+                container.innerHTML += `
+                    <div class="sort-item">
+                        <span>${index + 1}. ${step.text}</span>
+                        <div class="sort-controls">
+                            <button onclick="moveItem(${index}, -1)" ${index === 0 ? 'disabled' : ''}>▲</button>
+                            <button onclick="moveItem(${index}, 1)" ${index === teaSteps.length - 1 ? 'disabled' : ''}>▼</button>
+                        </div>
+                    </div>
+                `;
+            });
+        }
+
+        function moveItem(index, direction) {
+            const newIndex = index + direction;
+            if (newIndex >= 0 && newIndex < teaSteps.length) {
+                const temp = teaSteps[index];
+                teaSteps[index] = teaSteps[newIndex];
+                teaSteps[newIndex] = temp;
+                renderTeaSort();
+            }
+        }
+
+        function checkTeaSort() {
+            const currentOrder = teaSteps.map(s => s.id).join(',');
+            const correctOrder = "1,2,3,4,5";
+            const feedback = document.getElementById('tea-feedback');
+            feedback.style.display = 'block';
+            
+            if (currentOrder === correctOrder) {
+                feedback.innerHTML = "عالی! دقیقاً درست است. اگر آب نجوشیده چای بریزی یا ترتیب به هم بخورد، نتیجه خراب می‌شود! ✅";
+                feedback.className = "feedback-box feedback-success";
+            } else {
+                feedback.innerHTML = "هنوز کاملاً مرتب نیست. به ترتیب منطقی کارها دقت کن. اول آب کتری، بعد جوشاندن، بعد چای خشک، ریختن آب جوش و دم کشیدن. ❌";
+                feedback.className = "feedback-box feedback-error";
+            }
+        }
+
+        // --- Interaction: Features Validation (PC Login Challenge) ---
+        function checkFeature(isCorrect, btn) {
+            const feedback = document.getElementById('feature-feedback');
+            feedback.style.display = 'block';
+            
+            btn.parentElement.querySelectorAll('.quiz-option').forEach(b => {
+                b.classList.remove('correct', 'wrong');
+            });
+
+            if (isCorrect) {
+                btn.classList.add('correct');
+                feedback.innerHTML = "دقیقاً! مراحل کاملاً مشخص، مرتب و بدون ابهام هستند. ✅";
+                feedback.className = "feedback-box feedback-success";
+            } else {
+                btn.classList.add('wrong');
+                feedback.innerHTML = "این دستور هنوز مبهم است و مراحل انجام کار را دقیق مشخص نمی‌کند. ❌";
+                feedback.className = "feedback-box feedback-error";
+            }
+        }
+
+        // --- Interaction: Structures Validation ---
+        function checkStructure(answer, btn) {
+            const feedback = document.getElementById('structure-feedback');
+            feedback.style.display = 'block';
+            
+            btn.parentElement.querySelectorAll('.quiz-option').forEach(b => {
+                b.classList.remove('correct', 'wrong');
+            });
+
+            if (answer === 'تکرار') {
+                btn.classList.add('correct');
+                feedback.innerHTML = "آفرین! یک عمل (زدن دکمه) به تعداد مشخصی در حال «تکرار» شدن است. ✅";
+                feedback.className = "feedback-box feedback-success";
+            } else {
+                btn.classList.add('wrong');
+                feedback.innerHTML = "اشتباه است. وقتی کاری چند بار متوالی انجام می‌شود، به آن ساختار حلقه یا «تکرار» می‌گوییم. ❌";
+                feedback.className = "feedback-box feedback-error";
+            }
+        }
+
+        // --- Tabs Logic ---
+        function openTab(tabId, btn) {
+            const container = btn.closest('.card');
+            container.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+            container.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+            
+            document.getElementById(tabId).classList.add('active');
+            btn.classList.add('active');
+        }
+
+        // --- Dynamic Quiz System ---
+        const quizData = [
+            {
+                q: "کدام گزینه بهترین تعریف برای الگوریتم است؟",
+                opts: ["یک برنامه کامپیوتری بسیار پیچیده", "مجموعه گام‌های مرتب و دقیق برای حل مسئله", "روشی برای سریع‌تر کردن قطعات کامپیوتر"],
+                ans: 1,
+                exp: "الگوریتم به زبان ساده یعنی گام‌های مرتب و دقیق برای رسیدن به یک هدف مشخص."
+            },
+            {
+                q: "کدام‌یک جزو ویژگی‌های اصلی الگوریتم نیست؟",
+                opts: ["پایان‌پذیر بودن", "مبهم بودن", "دقیق بودن", "داشتن هدف مشخص"],
+                ans: 1,
+                exp: "الگوریتم هرگز نباید مبهم باشد؛ دستورات باید کاملاً شفاف و واضح باشند."
+            },
+            {
+                q: "در فلوچارت، لوزی معمولاً نماد چیست؟",
+                opts: ["شروع و پایان", "دریافت ورودی", "شرط و تصمیم‌گیری"],
+                ans: 2,
+                exp: "لوزی برای نمایش شرط‌ها (آیا...) استفاده می‌شود که مسیر را به دو بخش (بله/خیر) تقسیم می‌کند."
+            },
+            {
+                q: "ساختار «تصمیم / انتخاب» چه کاری انجام می‌دهد؟",
+                opts: ["مراحل را فقط پشت سر هم اجرا می‌کند", "بر اساس یک شرط، یک مسیر را از بین مسیرها انتخاب می‌کند", "یک کار را مدام تکرار می‌کند"],
+                ans: 1,
+                exp: "ساختار تصمیم باعث انتخاب مسیرهای مختلف می‌شود (مثل اگر رمز درست بود...)."
+            },
+            {
+                q: "«تا زمانی که ظرف پر نشده است، آب بریز». این کدام ساختار است؟",
+                opts: ["توالی", "تصمیم", "تکرار"],
+                ans: 2,
+                exp: "کلمه «تا زمانی که» نشان‌دهنده یک چرخه یا ساختار تکرار است."
+            }
+        ];
+
+        function renderQuiz() {
+            const container = document.getElementById('quiz-container');
+            container.innerHTML = '';
+            
+            quizData.forEach((q, qIndex) => {
+                let html = `<div class="card" id="q-${qIndex}" style="border: 1px solid #E2E8F0;">
+                    <h4 style="margin-bottom: 15px;">${qIndex + 1}. ${q.q}</h4>`;
+                
+                q.opts.forEach((opt, oIndex) => {
+                    html += `<button class="quiz-option" onclick="selectQuizAnswer(${qIndex}, ${oIndex}, this)">${opt}</button>`;
+                });
+                
+                html += `<div class="feedback-box" id="q-feed-${qIndex}"></div></div>`;
+                container.innerHTML += html;
+            });
+            
+            container.innerHTML += `<button class="btn btn-primary" style="width:100%; margin-top:10px; font-size: 1.1rem; padding: 16px;" onclick="submitQuiz()">ثبت پاسخ‌ها و مشاهده نتیجه</button>`;
+        }
+
+        function selectQuizAnswer(qIndex, oIndex, btn) {
+            if(quizCompleted) return;
+            quizAnswers[qIndex] = oIndex;
+            
+            const parent = btn.closest('.card');
+            parent.querySelectorAll('.quiz-option').forEach(b => b.classList.remove('selected'));
+            btn.classList.add('selected');
+        }
+
+        function submitQuiz() {
+            const totalQuestions = quizData.length;
+            
+            if (Object.keys(quizAnswers).length < totalQuestions) {
+                alert("لطفاً ابتدا به تمام سؤالات پاسخ دهید.");
+                return;
+            }
+
+            let score = 0;
+            
+            quizData.forEach((q, qIndex) => {
+                const parent = document.getElementById(`q-${qIndex}`);
+                const opts = parent.querySelectorAll('.quiz-option');
+                const feedback = document.getElementById(`q-feed-${qIndex}`);
+                
+                const selectedIndex = quizAnswers[qIndex];
+                
+                // Disable all options
+                opts.forEach(opt => { opt.disabled = true; opt.classList.remove('selected'); });
+                
+                // Check answer
+                if (selectedIndex === q.ans) {
+                    score++;
+                    opts[selectedIndex].classList.add('correct');
+                    feedback.innerHTML = "✅ پاسخ صحیح! <br>" + q.exp;
+                    feedback.className = "feedback-box feedback-success";
+                } else {
+                    opts[selectedIndex].classList.add('wrong');
+                    opts[q.ans].classList.add('correct'); // Show correct answer dynamically
+                    feedback.innerHTML = "❌ پاسخ اشتباه! <br>" + q.exp;
+                    feedback.className = "feedback-box feedback-error";
+                }
+                feedback.style.display = "block";
+            });
+
+            quizCompleted = true;
+            localStorage.setItem(LS_KEY_QUIZ, 'true'); // Save quiz state
+            
+            // Hide quiz container, show results
+            document.getElementById('quiz-container').style.display = 'none';
+            const resultsDiv = document.getElementById('quiz-results');
+            resultsDiv.style.display = 'block';
+            
+            // Dynamic score display
+            document.getElementById('final-score').innerText = `${score} از ${totalQuestions}`;
+            
+            // Dynamic message based on score percentage
+            const msgEl = document.getElementById('final-message');
+            const scorePercent = score / totalQuestions;
+            
+            if(scorePercent === 1) {
+                msgEl.innerText = "فوق‌العاده! 🌟 بر مفاهیم اصلی الگوریتم کاملاً مسلط هستی.";
+                msgEl.style.color = "var(--success)";
+            } else if (scorePercent >= 0.6) {
+                msgEl.innerText = "خوب بود! 👍 پیشنهاد می‌کنم بخش‌هایی را که پاسخ اشتباه داشتی دوباره مرور کنی.";
+                msgEl.style.color = "var(--warning)";
+            } else {
+                msgEl.innerText = "بهتر است یک بار دیگر درسنامه را مرور کنی و سپس دوباره آزمون را انجام بدهی. 📚";
+                msgEl.style.color = "var(--error)";
+            }
+
+            // Enable next button now that quiz is done
+            document.getElementById('nextBtn').style.display = 'inline-flex';
+            window.scrollTo({ top: resultsDiv.offsetTop - 120, behavior: 'smooth' });
+        }
+
+        // Initialize App on load
+        window.onload = () => {
+            if(!quizCompleted) {
+                initTeaSort();
+                renderQuiz();
+            } else {
+                // If returning user already completed quiz, rebuild answers visually (simplified for this scope, just rebuild empty but allow next)
+                initTeaSort();
+                renderQuiz();
+            }
+            updateUI();
+        };
+
+    </script>
+</body>
+</html>
